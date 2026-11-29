@@ -116,7 +116,7 @@ zsh-autosuggestions
 # DISABLE_LS_COLORS="true"
 
 # Uncomment the following line to disable auto-setting terminal title.
-DISABLE_AUTO_TITLE="true"
+# DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
 ENABLE_CORRECTION="true"
@@ -191,7 +191,13 @@ bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'l' vi-forward-char
 bindkey -M menuselect 'j' vi-down-line-or-history
 
-# Post OMZ configuration overrides
+#######################################################
+# --- Post OMZ configuration overrides --- 
+#######################################################
+# Set auto title to print just the full relative path
+ZSH_THEME_TERM_TITLE_IDLE="%~"
+ZSH_THEME_TERM_TAB_TITLE_IDLE="%~"
+
 CORRECT_IGNORE_FILE='.*'
 CORRECT_IGNORE='_*'
 
@@ -327,6 +333,7 @@ alias countfiles="for t in files links directories; do echo \$(find . -type \${t
 
 alias kssh="kitty +kitten ssh"
 alias kdiff="kitten diff"
+alias gdt="git difftool --no-symlinks --dir-diff"
 
 alias copy="xclip -se c"
 
