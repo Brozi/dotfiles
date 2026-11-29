@@ -1,16 +1,33 @@
 #:schema https://yazi-rs.github.io/schemas/yazi.json
 [mgr]
-mouse_events = [ "click", "scroll", "touch", "move", "drag" ]
+mouse_events = ["click", "scroll", "touch", "move", "drag"]
 sort_by = "natural"
 sort_sensitive = false
 sort_reverse = false
 linemode = "mtime"
-[[plugin.prepend_fetchers]]
-url   = "*"
-run   = "git"
-group = "git"
 
-[[plugin.prepend_fetchers]]
-url   = "*/"
-run   = "git"
-group = "git"
+[plugin]
+
+prepend_fetchers = [
+  { url = "*", run = "git", group = "git" },
+  { url = "*/", run = "git", group = "git" },
+]
+
+
+prepend_preloaders = [
+  # Office Documents
+  { mime = "application/openxmlformats-officedocument.*", run = "office" },
+  { mime = "application/oasis.opendocument.*", run = "office" },
+  { mime = "application/ms-*", run = "office" },
+  { mime = "application/msword", run = "office" },
+  { url = "*.docx", run = "office" },
+]
+
+prepend_previewers = [
+  # Office Documents
+  { mime = "application/openxmlformats-officedocument.*", run = "office" },
+  { mime = "application/oasis.opendocument.*", run = "office" },
+  { mime = "application/ms-*", run = "office" },
+  { mime = "application/msword", run = "office" },
+  { url = "*.docx", run = "office" },
+]
