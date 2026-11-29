@@ -67,6 +67,9 @@ exec_always --no-startup-id ~/.config/i3/scripts/autolayout.sh
 # startup todoist
 exec --no-startup-id /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=todoist --file-forwarding com.todoist.Todoist --hidden @@u %U @@
 
+# startup ferdium
+exec --no-startup-id /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=ferdium --file-forwarding org.ferdium.Ferdium @@u %U @@
+
 # start clipboard daemon
 exec --no-startup-id killall xfce4-clipman
 exec --no-startup-id bash -c "sleep 1 && /usr/bin/xfce4-clipman > /tmp/clipman_boot.log 2>&1"
