@@ -44,7 +44,7 @@ exec --no-startup-id xss-lock -l -- i3lock -n -e
 # a video in one line
 exec --no-startup-id xidlehook \
   --not-when-fullscreen \
-  --timer {{ $host.screensaver_time }} 'loginctl lock-session && xset dpms force off' '' \
+  --timer {{ $host.screensaver_time }} 'loginctl lock-session' '' \
   --timer {{ $host.suspend_time }} 'systemctl suspend' ''
 
 # Start picom compositor
