@@ -1041,7 +1041,7 @@ label = " %output%%"
 type = custom/script
 {{- if eq $host.gpu_vendor "nvidia" }}
 ; NVIDIA PC command
-exec = nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader
+exec = nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader | cut -d. -f1
 {{- else if eq $host.gpu_vendor "amd" }}
 ; AMD Laptop command (requires dividing by 1000, so we use a quick inline math command)
 exec = awk '{print $1/1000}' /sys/devices/pci0000:00/0000:00:08.1/0000:03:00.0/hwmon/hwmon*/temp1_input
