@@ -344,6 +344,11 @@ alias docker-clean=' \
   docker image prune -f ; \
   docker network prune -f ; \
   docker volume prune -f '
+
+alias list-ports="ss -tuln | awk 'NR>1 {n=split(\$5, a, \":\"); print a[n]}' | sort -nu"
+alias list-ports-verbose="sudo ss -tulnp | awk 'NR>1 {n=split(\$5, a, \":\"); print a[n], \$1, \$5, \$7}' | sort -n"
+alias free-ports=list-ports
+alias whatportisfree=list-ports
 #######################################################
 # SPECIAL FUNCTIONS
 #######################################################
