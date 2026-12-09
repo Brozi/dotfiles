@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 apt_updates=$(mintupdate-cli list 2>/dev/null)
 flatpak_updates=$(flatpak remote-ls --updates 2>/dev/null)
@@ -15,6 +15,4 @@ if [ $((apt_updates_num + flatpak_updates_num)) -gt 0 ]; then
     echo "$flatpak_updates"
   fi
 
-  # else
-  # echo ""
 fi
