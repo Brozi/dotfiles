@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
 apt_updates=$(mintupdate-cli list 2>/dev/null)
-flatpak_updates=$(flatpak remote-ls --updates 2>/dev/null)
+flatpak_updates=$(yes n | flatpak update 2>/dev/null | awk '/^[[:space:]]*[0-9]+\./ {print $2}')
+
 apt_updates_num=$(echo "$apt_updates" | grep -c -v "^$")
 flatpak_updates_num=$(echo "$flatpak_updates" | grep -c -v "^$")
 
