@@ -3,7 +3,7 @@
 NOTIFY_ICON=/usr/share/icons/Papirus/32x32/apps/system-software-update.svg
 
 get_total_updates() {
-  UPDATES=$(~/.config/polybar/forest/scripts/updates-apt 2>/dev/null | wc -l)
+  UPDATES=$(~/.config/polybar/forest/scripts/updates 2>/dev/null | wc -l)
 }
 
 while true; do
