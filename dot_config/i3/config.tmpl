@@ -40,11 +40,17 @@ exec_always --no-startup-id xrdb -merge ~/.Xresources
 # Start xss-lock to catch the X11 timeout and systemd suspend events
 exec --no-startup-id xss-lock -l -- i3lock -n -e
 
+# stop x11's default dpms timer
+exec_always --no-startup-id xset s off +dpms dpms 0 0 0
+
 # handle screensaver, sleep and staying awake when playing
 # a video in one line
 exec --no-startup-id xidlehook \
+  --detect-sleep \
   --not-when-fullscreen \
+  --not-when-audio \
   --timer {{ $host.screensaver_time }} 'loginctl lock-session' '' \
+  --timer 10 'xset dpms force off' 'xset dpms force on' \
   --timer {{ $host.suspend_time }} 'systemctl suspend' ''
 
 # Start picom compositor
