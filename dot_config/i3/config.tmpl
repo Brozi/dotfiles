@@ -48,7 +48,6 @@ exec_always --no-startup-id xset s off +dpms dpms 0 0 0
 exec --no-startup-id xidlehook \
   --detect-sleep \
   --not-when-fullscreen \
-  --not-when-audio \
   --timer {{ $host.screensaver_time }} 'loginctl lock-session' '' \
   --timer 10 'xset dpms force off' 'xset dpms force on' \
   --timer {{ $host.suspend_time }} 'systemctl suspend' ''
