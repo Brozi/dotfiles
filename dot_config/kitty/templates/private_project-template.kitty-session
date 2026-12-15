@@ -1,0 +1,24 @@
+new_os_window
+os_window_class kitty
+os_window_name kitty
+cd @@session-path@@ 
+launch
+
+new_tab Code
+layout splits
+enabled_layouts splits,stack,tall,fat,grid,horizontal,vertical
+cd @@session-path@@ 
+
+launch sh -c '[ -f .venv/bin/activate ] && . .venv/bin/activate; exec nvim'
+focus
+launch --location=hsplit --bias=25
+
+new_tab Debug
+layout splits
+enabled_layouts splits,stack,tall,fat,grid,horizontal,vertical
+cd @@session-path@@ 
+
+launch 
+focus
+
+focus_tab title:Code
