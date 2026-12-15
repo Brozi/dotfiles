@@ -648,18 +648,6 @@ autoload run-help
 alias help=run-help
 
 # ==========================================
-# JETBRAINS VENV ACTIVATION HOOK
-# ==========================================
-if [[ "$TERMINAL_EMULATOR" == "JetBrains-JediTerm" ]]; then
-    # Check if a standard venv exists in the current project root
-    if [[ -f "venv/bin/activate" ]]; then
-        source venv/bin/activate
-    # Fallback for .venv naming convention
-    elif [[ -f ".venv/bin/activate" ]]; then
-        source .venv/bin/activate
-    fi
-fi
-# ==========================================
 # Launching yazi in y mode from i3
 # ==========================================
 if [ -n "$LAUNCH_YAZI" ]; then
@@ -674,3 +662,5 @@ export KEYTIMEOUT=1
 if [[ -n "$NVIM" || -n "$NVIM_LISTEN_ADDRESS" ]]; then
     bindkey -e
 fi
+
+auto_venv
