@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Poll frequently enough to stay ahead of short idle timers (e.g., 30s tests).
-POLL_INTERVAL=10
+POLL_INTERVAL=60
 
 is_audio_playing() {
   # Check active PipeWire/PulseAudio streams first (catches non-MPRIS apps too).
