@@ -19,7 +19,9 @@ exec --no-startup-id xsettingsd
 exec_always --no-startup-id ~/.config/polybar/launch.sh --forest
 
 # update dbus environment the moment i3 starts
-exec --no-startup-id bash -c 'dbus-update-activation-environment --systemd DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP'
+exec --no-startup-id bash -c 'dbus-update-activation-environment --systemd DISPLAY XAUTHORITY PATH XDG_CURRENT_DESKTOP=i3'
+
+exec_always --no-startup-id systemctl --user restart xdg-desktop-portal xdg-desktop-portal-termfilechooser
 
 # startup the polkit agent 
 exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
@@ -284,6 +286,10 @@ resize set $scratchpad_size
 
 for_window [class="(?i)todoist"] floating enable, \
 resize set $todoist_size, \
+move position center
+
+for_window [class="^termfilechooser$"] floating enable, \
+resize set $scratchpad_size, \
 move position center
 
 for_window [class="^discord$"] layout stacking 
