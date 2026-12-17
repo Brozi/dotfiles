@@ -3,10 +3,8 @@ Description=Restart playerctld after system resume
 After=suspend.target
 
 [Service]
-User=%i
 Type=oneshot
-Environment="XDG_RUNTIME_DIR=/run/user/%U"
-ExecStart=/usr/bin/systemctl --user restart playerctld.service
+ExecStart=/bin/sh -c '/usr/bin/systemctl --machine=%i@.host --user is-active --quiet playerctld.service && /usr/bin/systemctl --machine=%i@.host --user restart playerctld.service || true'
 
 [Install]
 WantedBy=suspend.target
