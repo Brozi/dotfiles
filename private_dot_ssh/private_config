@@ -13,6 +13,12 @@ Host janbar
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
 
+Host desktop
+    HostName 100.69.36.0
+    User brozi
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+
 Host kosiarka
     HostName 192.168.100.51
     User broziadmin
