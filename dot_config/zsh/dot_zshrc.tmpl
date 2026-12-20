@@ -14,7 +14,6 @@ export ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
 
 # Re-exec into pty-proxy immediately before running slow startup commands
 command -v atuin >/dev/null && eval "$(atuin pty-proxy init zsh)"
-command -v atuin-ai >/dev/null && eval "$(atuin-ai init zsh)"
 # Fastfetch will now only run ONCE inside the proxied shell
 if [[ -f /usr/bin/fastfetch && -z "$FROM_ROFI" ]]; then
     fastfetch
@@ -72,13 +71,13 @@ export LESS_TERMCAP_ue=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[01;32m'
 
 # Add .local/bin, flatpak exports/bin, local/share/flatpak/exports/bin, .cargo/bin to path
-export PATH="$PATH:/usr/sbin:/sbin:$HOME/.local/bin:$HOME/.cargo/bin:/var/lib/flatpak/exports/bin:/.local/share/flatpak/exports/bin"
+export PATH="$PATH:/usr/sbin:/sbin:$HOME/.local/bin:$HOME/.cargo/bin:/var/lib/flatpak/exports/bin:$HOME/.local/share/flatpak/exports/bin"
 
 # Add rofi scripts directory to path
 export PATH=$HOME/.config/rofi/scripts:$PATH
 
 # Add the npm global dir to path
-export PATH=~/.npm-global/bin:$PATH
+export PATH=$HOME/.npm-global/bin:$PATH
 
 #######################################################
 # OH MY ZSH CONFIG
@@ -87,7 +86,7 @@ export PATH=~/.npm-global/bin:$PATH
 # Load OMZ plugins
 plugins=(
   git
-zsh-autosuggestions
+  zsh-autosuggestions
   zsh-completions
   zsh-vi-mode
   fzf-tab
@@ -258,6 +257,7 @@ bindkey -M vicmd '^v' edit-command-line
 
 zvm_after_init_commands+=(
   'command -v atuin >/dev/null && eval "$(atuin init zsh)"'
+  'command -v atuin-ai >/dev/null && eval "$(atuin-ai init zsh)"'
   'bindkey -M viins "^f" autosuggest-accept'
   'bindkey -M viins "^g" forward-word'
   'bindkey -M viins "^k" history-search-backward'
