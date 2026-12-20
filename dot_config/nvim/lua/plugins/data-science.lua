@@ -11,6 +11,8 @@ return {
     },
     config = function(_, opts)
       require("jupynvim").setup(opts)
+      -- keep copilot in text mode so it receives textDocument/didOpen for the notebook URI
+      require("jupynvim.lsp.bridge").TEXT_MODE.copilot = true
 
       local ok, wk = pcall(require, "which-key")
       if ok then
