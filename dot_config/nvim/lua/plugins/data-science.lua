@@ -19,6 +19,8 @@ return {
         run_below = "<leader>jB",
         add_above = "<leader>ja",
         add_below = "<leader>jb",
+        enter_output_dn = "<leader>je",
+        enter_output_up = "<leader>jE",
         delete_cell = "<leader>jd",
         move_up = "<leader>jk",
         move_down = "<leader>jj",
