@@ -1,0 +1,10 @@
+enabled = true
+endpoint = "http://100.118.115.47:3015"
+model = "openrouter-free-cohere"
+
+[opening]
+send_last_command = true
+
+[capabilities]
+enable_history_output = true
+enable_history_search = true

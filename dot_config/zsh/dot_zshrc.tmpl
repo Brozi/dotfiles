@@ -14,6 +14,7 @@ export ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
 
 # Re-exec into pty-proxy immediately before running slow startup commands
 command -v atuin >/dev/null && eval "$(atuin pty-proxy init zsh)"
+command -v atuin-ai >/dev/null && eval "$(atuin-ai init zsh)"
 # Fastfetch will now only run ONCE inside the proxied shell
 if [[ -f /usr/bin/fastfetch && -z "$FROM_ROFI" ]]; then
     fastfetch
