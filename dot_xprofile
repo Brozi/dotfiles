@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -r "$HOME/.config/environment.d/10-fzf.conf" ]; then
+  set -a
+  . "$HOME/.config/environment.d/10-fzf.conf"
+  set +a
+fi
