@@ -10,6 +10,9 @@ vim.g.lazyvim_python_ruff = "ruff"
 -- disable mouse support for nvim
 vim.opt.mouse = "a"
 
+-- keep AI (Copilot) as inline ghost text, separate from blink.cmp popup
+vim.g.ai_cmp = false
+
 vim.opt.spelllang = "en_us"
 -- set spelllang
 vim.opt.spell = false
