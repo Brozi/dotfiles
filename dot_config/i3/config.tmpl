@@ -81,8 +81,8 @@ exec --no-startup-id /usr/bin/flatpak run --branch=stable --arch=x86_64 --comman
 exec --no-startup-id killall xfce4-clipman
 exec --no-startup-id bash -c "sleep 1 && /usr/bin/xfce4-clipman > /tmp/clipman_boot.log 2>&1"
 
-# launch notion electron
-exec --no-startup-id bash -c "rm -f ~/.config/notion-electron/Singleton* && sleep 2 && notion-electron &"
+# launch notion
+exec --no-startup-id /usr/bin/flatpak run --branch=stable --arch=x86_64 --command=electron-wrapper --file-forwarding com.notion.app.desktop.notion @@u %u @@
 
 # setup the figma polish characters fix
 exec_always --no-startup-id setxkbmap -layout pl -option "" -option lv3:ralt_switch,compose:menu
@@ -258,7 +258,7 @@ bindsym $mod+control+2 move workspace to output $monitor2
 bindsym $mod+control+3 move workspace to output $monitor3
 
 ### --- Window rules --- ###
-assign [class="^notion-electron$"] $ws5
+assign [class="^com.notion.app.desktop.notion$"] $ws5
 assign [class="^com.discordapp.Discord$"] $ws4
 assign [instance="^vivaldi-stable$"] $ws2
 assign [instance="^www.messenger.com$"] $ws4
