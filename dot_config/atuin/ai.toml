@@ -1,6 +1,6 @@
 enabled = true
 endpoint = "http://100.118.115.47:3015"
-model = "openrouter-free-cohere"
+model = "flash-lite"
 
 [opening]
 send_last_command = true
