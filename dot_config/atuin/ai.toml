@@ -4,7 +4,12 @@ model = "flash-lite"
 
 [opening]
 send_last_command = true
+send_cwd = true
 
 [capabilities]
 enable_history_output = true
 enable_history_search = true
+
+[permissions]
+
+allow = ["AtuinOutput"]
