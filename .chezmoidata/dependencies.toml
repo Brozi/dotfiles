@@ -6,6 +6,7 @@ bootstrap = [
 
 common = [
   "atuin",
+  "atuin-ai"
   "starship",
   "zoxide",
   "fzf",
