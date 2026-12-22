@@ -6,7 +6,7 @@ bootstrap = [
 
 common = [
   "atuin",
-  "atuin-ai"
+  "atuin-ai",
   "starship",
   "zoxide",
   "fzf",
@@ -24,17 +24,6 @@ common = [
   "ncdu",
 ]
 
-desktop = [
-  "kitty",
-  "i3",
-  "polybar",
-  "rofi",
-  "picom",
-  "dunst",
-  "feh",
-  "keyd",
-]
+desktop = ["kitty", "i3", "polybar", "rofi", "picom", "dunst", "feh", "keyd"]
 
-server = [
-  "openssh-server",
-]
+server = ["openssh-server"]
