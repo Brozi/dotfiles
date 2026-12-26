@@ -157,7 +157,7 @@ prepend_keymap = [
 
   # what-size plugin
   { on = [
-    ".",
+    "c",
     "s",
   ], run = "plugin what-size", desc = "Calculate size of the selection or cwd" },
 
