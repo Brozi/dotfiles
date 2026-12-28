@@ -646,6 +646,9 @@ command -v fzf >/dev/null && FZF_CTRL_R_COMMAND= eval "$(fzf --zsh)"
 
 command -v tmuxifier >/dev/null && eval "$(tmuxifier init -)"
 
+# init zsh command not found handler
+[[ -r /etc/zsh_command_not_found ]] && source /etc/zsh_command_not_found
+
 unalias run-help 2>/dev/null
 autoload run-help
 alias help=run-help
