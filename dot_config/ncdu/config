@@ -1,2 +1,5 @@
---color dark
---exclude */mnt*
+--color dark-bg
+--exclude /mnt
+--icons
+--fullscreen-progress
+--shared-column off
