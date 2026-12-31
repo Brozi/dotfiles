@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# this script adds the swallow window functionality to mpv
+#
+should_swallow=0
+win_id="$(xdotool getactivewindow 2>/dev/null)"
+win_pid="$(xdotool getwindowpid "$win_id" 2>/dev/null)"
+
+# Only hide the focused window if it is an ancestor of this wrapper
+if [ -n "$win_id" ] && [ -n "$win_pid" ]; then
+    p=$$
+    while [ "$p" -gt 1 ] 2>/dev/null; do
+        if [ "$p" -eq "$win_pid" ] 2>/dev/null; then
+            should_swallow=1
+            break
+        fi
+        p="$(awk '/^PPid:/ { print $2 }' "/proc/$p/status" 2>/dev/null)"
+        [ -n "$p" ] || break
+    done
+fi
+
+if [ "$should_swallow" -eq 1 ]; then
+    cleanup() {
+        status=$?
+        trap - EXIT INT TERM
+        xdotool windowmap "$win_id" 2>/dev/null
+        exit "$status"
+    }
+    trap cleanup EXIT INT TERM
+    xdotool windowunmap "$win_id"
+fi
+
+mpv "$@"
