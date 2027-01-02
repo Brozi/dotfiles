@@ -13,4 +13,6 @@ yazi_packages = [
   "yazi-rs/plugins:smart-paste",
   "yazi-rs/plugins:zoom",
   "lap1nou/office",
+  "KKV9/compress",
+  "Lil-Dank/lazygit",
 ]
